@@ -5,6 +5,13 @@ const desktopNav = document.querySelector('.desktop-nav');
 const menuLinks = menu.querySelector('.menu-links');
 const compactViewport = matchMedia('(max-width: 767px), (max-width: 900px) and (orientation: portrait)');
 
+if (import.meta.env.DEV) {
+  const previewYear = document.createElement('span');
+  previewYear.lang = 'en';
+  previewYear.textContent = 'Est. 2010';
+  document.querySelector('.hero-notes').append(previewYear);
+}
+
 menuLinks.replaceChildren(...Array.from(desktopNav.children, (link) => link.cloneNode(true)));
 
 toggle.addEventListener('click', () => {
