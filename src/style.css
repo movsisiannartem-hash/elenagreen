@@ -73,14 +73,14 @@ button { -webkit-tap-highlight-color: transparent; }
   display: grid;
   isolation: isolate;
   grid-template-columns:
-    [screen-start] 4.1% [margin] 13.4% [copy] 37.3%
+    [screen-start] 4.1% [margin] 12.6% [copy] 38.1%
     [portrait-start] 30.5% [portrait-end] minmax(0, 1fr) [screen-end];
   grid-template-rows:
     [screen-top] calc(var(--board-height) * .131)
-    [photo-top] calc(var(--board-height) * .093)
-    [title-row] calc(var(--board-height) * .346)
-    [actions-row] calc(var(--board-height) * .14)
-    [detail-row] calc(var(--board-height) * .176)
+    [photo-top] calc(var(--board-height) * .088)
+    [title-row] calc(var(--board-height) * .338)
+    [actions-row] calc(var(--board-height) * .143)
+    [detail-row] calc(var(--board-height) * .186)
     [photo-bottom] minmax(calc(var(--board-height) * .114), auto) [screen-bottom];
   overflow: clip;
   padding-block-start: env(safe-area-inset-top);
@@ -198,20 +198,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .menu-toggle { display: none; }
-
-.eyebrow, .hero-notes {
-  text-transform: uppercase;
-  font-weight: 400;
-  letter-spacing: .18em;
-}
-
-.eyebrow {
-  grid-area: title-row / margin / actions-row / copy;
-  align-self: start;
-  margin: 3px 10px 0 var(--gutter);
-  font-size: clamp(10px, .9vw, 14px);
-  line-height: 1.72;
-}
 
 h1 {
   z-index: 2;
@@ -332,6 +318,9 @@ h1 {
   padding-inline: var(--gutter) var(--outside-pad);
   padding-block-end: env(safe-area-inset-bottom);
   font-size: clamp(10px, .8vw, 12px);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: .18em;
   color: var(--secondary);
   line-height: 1.35;
 }
@@ -427,7 +416,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   .screen {
     --mobile-margin: max(clamp(19px, 5.8vw, 34px), env(safe-area-inset-left));
     --mobile-end: max(clamp(19px, 5.8vw, 34px), env(safe-area-inset-right));
-    --photo-indent: clamp(65px, 23vw, 260px);
+    --photo-indent: clamp(65px, 21.5vw, 260px);
     --mobile-title-row: clamp(78px, 21.9vw, 122px);
     --mobile-photo-height: clamp(242px, min(80vw, 43svh), 395px);
     --mobile-detail-width: clamp(95px, 31vw, 165px);
@@ -454,13 +443,13 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   }
 
   .wordmark { inline-size: clamp(145px, 43vw, 205px); margin: 0; }
-  .desktop-nav, .header-booking, .wide-break { display: none; }
+  .desktop-nav, .header-booking { display: none; }
   .menu-toggle { display: grid; place-items: center; margin-inline-end: -6px; }
 
   .hero {
     grid-area: hero-top / screen-start / screen-bottom / screen-end;
     grid-template-rows:
-      [intro] auto [title-row] var(--mobile-title-row)
+      [intro] clamp(25px, 8vw, 42px) [title-row] var(--mobile-title-row)
       [photo-top] var(--mobile-photo-height)
       [actions-row] max-content
       [detail-row] minmax(calc(var(--mobile-detail-gap) + var(--mobile-detail-width) / var(--mobile-detail-ratio)), max-content)
@@ -468,14 +457,6 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   }
 
   .hero::before, .hero::after { display: none; }
-
-  .eyebrow {
-    grid-area: intro / margin / title-row / portrait-end;
-    margin: 14px 0 15px 9px;
-    font-size: clamp(10px, 2.65vw, 12px);
-    line-height: 1.6;
-    letter-spacing: .15em;
-  }
 
   h1 {
     grid-area: title-row / margin / actions-row / portrait-end;
@@ -559,7 +540,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     to { opacity: 1; }
   }
 
-  .site-header, .eyebrow, .title-roman, .title-italic, .hero-actions, .hero-detail, .hero-notes {
+  .site-header, .title-roman, .title-italic, .hero-actions, .hero-detail, .hero-notes {
     animation: settle 510ms var(--ease-out) both;
   }
 
@@ -570,7 +551,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 
   .portrait { animation: reveal-portrait 650ms var(--ease-out) both; }
   .screen::before, .hero::before, .hero::after { animation: clarity 620ms var(--ease-out) both; }
-  .eyebrow, .title-roman { animation-delay: 35ms; }
+  .title-roman { animation-delay: 35ms; }
   .title-italic { animation-delay: 85ms; }
   .hero-actions { animation-delay: 115ms; }
   .hero-detail, .hero-notes { animation-delay: 155ms; }
