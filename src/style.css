@@ -39,7 +39,7 @@
   --gutter: clamp(20px, 2.55vw, 48px);
   --outside-pad: clamp(24px, 3.2vw, 64px);
   --copy-inset: clamp(20px, 1.75vw, 34px);
-  --detail-gap: clamp(16px, 2vw, 38px);
+  --detail-gap: clamp(14px, 1.45vw, 29px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: dark;
@@ -70,6 +70,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .screen {
   --board-height: max(100svh, 680px);
+  --actions-lift: clamp(18px, 1.55vw, 25px);
   display: grid;
   isolation: isolate;
   grid-template-columns:
@@ -78,8 +79,8 @@ button { -webkit-tap-highlight-color: transparent; }
   grid-template-rows:
     [screen-top] calc(var(--board-height) * .131)
     [photo-top] calc(var(--board-height) * .088)
-    [title-row] calc(var(--board-height) * .338)
-    [actions-row] calc(var(--board-height) * .143)
+    [title-row] calc(var(--board-height) * .338 - var(--actions-lift))
+    [actions-row] calc(var(--board-height) * .143 + var(--actions-lift))
     [detail-row] calc(var(--board-height) * .186)
     [photo-bottom] minmax(calc(var(--board-height) * .114), auto) [screen-bottom];
   overflow: clip;
@@ -128,7 +129,7 @@ button { -webkit-tap-highlight-color: transparent; }
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: 88% center;
+  object-position: 80% center;
 }
 
 .site-header {
@@ -146,7 +147,7 @@ button { -webkit-tap-highlight-color: transparent; }
   grid-area: 1 / margin / 2 / portrait-start;
   align-items: center;
   min-block-size: 44px;
-  inline-size: clamp(146px, 14.9vw, 254px);
+  inline-size: clamp(131px, 13.4vw, 229px);
   margin-inline-start: var(--gutter);
 }
 
@@ -157,10 +158,11 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .desktop-nav {
   display: flex;
-  grid-area: 1 / copy / 2 / portrait-end;
+  grid-area: 1 / copy / 2 / portrait-start;
+  justify-self: end;
   align-items: center;
-  gap: clamp(25px, 4.15vw, 72px);
-  margin-inline-start: clamp(96px, 14.7vw, 260px);
+  gap: clamp(22px, 3.45vw, 60px);
+  margin-inline-end: clamp(16px, 1.85vw, 32px);
   white-space: nowrap;
   color: var(--milk);
   font-size: clamp(13px, 1.08vw, 16px);
@@ -224,8 +226,8 @@ h1 {
 }
 
 .title-italic {
-  margin-block-start: .16em;
-  margin-inline-start: 1.28em;
+  margin-block-start: .095em;
+  margin-inline-start: calc(1.28em - clamp(19px, 1.72vw, 30px));
   font-size: clamp(66px, min(7.9vw, 14.7svh), 147px);
   font-style: italic;
   font-weight: 340;
@@ -238,7 +240,7 @@ h1 {
   display: flex;
   align-self: start;
   align-items: center;
-  gap: clamp(18px, 3vw, 51px);
+  gap: clamp(16px, 2.4vw, 42px);
   margin-inline: var(--copy-inset) 12px;
 }
 
@@ -284,7 +286,7 @@ h1 {
 .hero-detail {
   grid-area: detail-row / copy / photo-bottom / portrait-start;
   display: grid;
-  grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 48%) minmax(0, 1fr);
   align-self: start;
   align-items: stretch;
   gap: var(--detail-gap);
@@ -304,6 +306,7 @@ h1 {
 }
 
 .hero-detail figcaption {
+  max-inline-size: 24ch;
   align-content: center;
   border-inline-start: 1px solid var(--line);
   padding-inline-start: var(--detail-gap);
@@ -405,11 +408,16 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     --copy-inset: clamp(13px, 1.6vw, 20px);
     --detail-gap: clamp(10px, 1.35vw, 14px);
   }
-  .desktop-nav { gap: clamp(20px, 3.3vw, 39px); }
+  .desktop-nav { gap: clamp(11px, 2.15vw, 24px); }
   .hero-actions { gap: clamp(12px, 2vw, 22px); }
   .hero-actions .booking--filled { min-inline-size: clamp(116px, 15.4vw, 170px); padding-inline: 14px; }
   .works-link { font-size: 12px; }
-  .hero-detail { grid-template-columns: minmax(0, 53%) minmax(0, 1fr); }
+  .hero-detail { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); }
+}
+
+@media (min-width: 768px) and (max-width: 900px) and (orientation: landscape) {
+  .desktop-nav { gap: 11px; font-size: 12px; }
+  .header-booking { margin-inline-end: 18px; padding-inline: 10px; }
 }
 
 @media (max-width: 767px), (max-width: 900px) and (orientation: portrait) {
@@ -417,9 +425,9 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     --mobile-margin: max(clamp(19px, 5.8vw, 34px), env(safe-area-inset-left));
     --mobile-end: max(clamp(19px, 5.8vw, 34px), env(safe-area-inset-right));
     --photo-indent: clamp(65px, 21.5vw, 260px);
-    --mobile-title-row: clamp(78px, 21.9vw, 122px);
+    --mobile-title-row: clamp(74px, 20.6vw, 117px);
     --mobile-photo-height: clamp(242px, min(80vw, 43svh), 395px);
-    --mobile-detail-width: clamp(95px, 31vw, 165px);
+    --mobile-detail-width: clamp(84px, 26.5vw, 140px);
     --mobile-detail-gap: 21px;
     --mobile-detail-ratio: 1.75;
     grid-template-columns:
@@ -442,7 +450,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     padding-inline-start: 9px;
   }
 
-  .wordmark { inline-size: clamp(145px, 43vw, 205px); margin: 0; }
+  .wordmark { inline-size: clamp(131px, 38.7vw, 185px); margin: 0; }
   .desktop-nav, .header-booking { display: none; }
   .menu-toggle { display: grid; place-items: center; margin-inline-end: -6px; }
 
@@ -469,8 +477,8 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   }
 
   .title-italic {
-    margin-inline-start: .83em;
-    margin-block-start: .19em;
+    margin-inline-start: .72em;
+    margin-block-start: .13em;
     font-size: clamp(42px, 14.5vw, 80px);
     scale: 1.105 1;
   }
@@ -488,7 +496,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     display: grid;
     justify-items: stretch;
     gap: 3px;
-    margin: 18px 0 0 9px;
+    margin: 14px 0 0 9px;
   }
 
   .booking--filled { min-inline-size: 0; min-block-size: 52px; font-size: 16px; }
